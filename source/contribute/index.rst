@@ -35,7 +35,7 @@ You can discover new data sets with the `Gardian <https://gardian.cgiar.org>`_ s
 	example
 	tables
 	guidelines
-	ai
+	LLMs
 	georeference
 	todo
 	issues
