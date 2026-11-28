@@ -66,7 +66,7 @@ After this, the `uri` (uniform resource identifier) is defined. This can be a "d
    uri <- "doi:10.21421/D2/STACVA"
 
 
-Assign the dataset to one of the *groups* used by *Carob* to organize the scripts. If you are not sure which group a dataset fits in, just pick one that seems reasonable (see the available `groups <../data/index.html>`__ here). 
+Assign the dataset to one of the *groups* used by *Carob* to organize the scripts. If you are not sure which group a dataset fits in, just pick one that seems reasonable (see the available `groups <../data/download.html>`__ here). 
 
 .. code:: r
 

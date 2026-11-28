@@ -21,12 +21,12 @@ animate_groups <- function(geo, filename, delay=300,
 	plot_frame <- function(pts, group) {
 		terra::plot(g, col = gray(0.95), background = "azure", lwd = 1.5,
 			mar = c(0.4, 0.2, 0, 0), lab.cex = 0.4)
-		terra::plot(w, add = TRUE, col = "light gray", border = "white", lwd = 1.5)
+		terra::plot(w, add = TRUE, col = "light gray", border="white", lwd = 1.5)
 		terra::points(pts, col = "pink", cex = 0.7)
 		terra::points(pts, col = "red", cex = 0.4)
 		terra::lines(w, col = "dark gray", lwd = 1.3)
-    terra::halo(-11000000, -5500000, group, xpd=TRUE, cex=.7)
-    terra::halo(-11000000, -6500000, cdate, xpd=TRUE, cex=.5)
+		terra::halo(-11000000, -5500000, group, xpd=TRUE, cex=.7)
+		terra::halo(-11000000, -6500000, cdate, xpd=TRUE, cex=.5)
 	}
 
 	tmpdir <- tempfile("carob_map_frames_")
@@ -62,7 +62,6 @@ animate_groups <- function(geo, filename, delay=300,
 carob_path = "../../../carob/"
 
 data_path = file.path(carob_path, "data/compiled")
-data_path2 = file.path(carob_path, "data")
 
 ff <- list.files(data_path, pattern=".*latest.*.csv$", full=TRUE)
 ff <- ff[!grepl("_all|_terms|_long|_warnings", ff)]
@@ -83,7 +82,6 @@ group_name <- function(fn) {
 fmeta <- grep(ff, pattern="_metadata.csv$", value=TRUE)
 fdat <- grep(ff, pattern="_metadata", invert=TRUE, value=TRUE)
 fall <- grep(fdat, pattern="-cc", invert=TRUE, value=TRUE)
-fcc <- grep(fdat, pattern="-cc", value=TRUE)
 groups <- group_name(fmeta)
 
 drop_nodata <- function(x) x[!grepl("_nodata$", x$dataset_id), ]
@@ -93,24 +91,27 @@ meta <- lapply(fmeta, \(fn) {
 		showProgress=FALSE))
 })
 n1 <- sapply(meta, nrow)
-n2 <- sapply(meta, \(i) sum(grepl("CC|ETALAB", i$license)))
+cc_ids <- lapply(meta, \(i) i$dataset_id[grepl("CC|ETALAB", i$license)])
+n2 <- sapply(cc_ids, length)
+n_datasets <- sum(n1)
 
 dd <- lapply(fall, \(fn) {
 	drop_nodata(data.table::fread(fn,
 		select=c("dataset_id", "country", "longitude", "latitude"), showProgress=FALSE))
 })
 nr1 <- sapply(dd, nrow)
+nr2 <- mapply(\(d, ids) sum(d$dataset_id %in% ids), dd, cc_ids)
+n_records <- sum(nr1)
 
-nr2 <- sapply(fcc, \(fn) {
-	nrow(drop_nodata(data.table::fread(fn, select="dataset_id", showProgress=FALSE)))
-})
-grp2 <- group_name(fcc)
-
-x <- data.frame(Group=groups, Datasets=n1, Records=nr1, `CC-Datasets`=n2, check.names=FALSE)
-x <- merge(x, data.frame(Group=grp2, `CC-Records`=nr2, check.names=FALSE), by="Group", all.x=TRUE)
-x[is.na(x)] <- 0
-xurl <- paste0("https://carob-data.org/reports/carob_", x$Group, ".html")
-x$Group <- kableExtra::cell_spec(x$Group, "html", link=xurl)
+x <- data.frame(
+	Group = groups,
+	Datasets = n1,
+	Records = nr1,
+	`CC-Datasets` = n2,
+	`CC-Records` = nr2,
+	check.names = FALSE
+)
+write.csv(x, "groups_summary.csv", row.names = FALSE)
 
 gdd <- group_name(fall)
 geo <- do.call(rbind, lapply(seq_along(dd), \(i) {
@@ -127,18 +128,9 @@ gdat[is.na(records), records := 0L]
 byday <- gdat[, .(datasets=.N, records=sum(records)), by=.(date=carob_date)]
 data.table::setorder(byday, date)
 byday[, `:=`(cum_datasets=cumsum(datasets), cum_records=cumsum(records))]
-
-byyear <- gdat[, .(Datasets=.N, Records=sum(records)), by=.(Year=format(carob_date, "%Y"))]
-data.table::setorder(byyear, Year)
-byyear[, `:=`(
-	`Datasets (cumulative)`=cumsum(Datasets),
-	`Records (cumulative)`=cumsum(Records)
-)]
-data.table::setcolorder(byyear, c("Year", "Datasets", "Datasets (cumulative)",
-	"Records", "Records (cumulative)"))
 ```
 
-As of `r  cdate`, we have processed `r sum(x$Datasets)` original [data sets](done.html) containing a total of `r format(sum(x$Records), big.mark=",")` records. The map below shows all locations for which we have at least one observation, one thematic group at a time.
+As of `r  cdate`, we have processed `r n_datasets` original [data sets](done.html) containing a total of `r format(n_records, big.mark=",")` records. The map below shows all locations for which we have at least one observation, one thematic group at a time.
 
 ```{r animap, echo=FALSE, results='asis'}
 gif <- "carob_groups.gif"
@@ -147,32 +139,10 @@ knitr::include_graphics(gif)
 ```
 
 
-```{r map, echo=FALSE, fig.height=3.5, eval=FALSE}
-w <- geodata::world(path=".")
-v <- terra::vect(geo, c("longitude", "latitude"), crs="+proj=longlat")
-
-w <- terra::project(w, "+proj=hatano")
-g <- terra::graticule(60, 30, "+proj=hatano")
-v <- terra::project(v, "+proj=hatano")
-
-terra::plot(g, col=gray(.95), background="azure", lwd=1.5, mar=c(.4, .2, 0, 0), lab.cex=.4)
-terra::plot(w, add=TRUE, col="light gray", border="white", lwd=1.5)
-terra::points(v, col="pink", cex=.5)
-terra::points(v, col="red", cex=.25)
-terra::lines(w, col="dark gray", lwd=1)
-terra::halo(-12000000, -6500000, paste("Carob locations\n  ", cdate), xpd=TRUE, cex=.6)
-``` 
-
 The figure below shows the growth of *Carob* over time:
 
 ```{r growthplot, echo=FALSE, fig.width=4.5, fig.height=3.5, fig.align = 'center'}
 par(mar=c(4.2, 4.6, 0.3, 1.2), mgp=c(2.6, 0.6, 0), las=1, bty="l")
-
-#plot(byday$date, byday$cum_datasets, type="s", lwd=2, col="darkred",
-#   xlab="", ylab="Datasets", yaxs="i",
-#	ylim=c(0, max(byday$cum_datasets) * 1.05))
-#title("Cumulative datasets", adj=0, cex.main=1)
-#grid()
 
 plot(byday$date, byday$cum_records / 1e6, type="s", lwd=2, col="darkred",
 	xlab="Time", ylab="Records (millions)", yaxs="i",
@@ -180,45 +150,6 @@ plot(byday$date, byday$cum_records / 1e6, type="s", lwd=2, col="darkred",
 	xlim=c(as.Date("2022-07-01"), max(byday$date) + 60))
 	
 abline(v = as.Date(paste0(2022:2028, "-01-01")), h = 1:6, col = "gray", lty = "dotted")	
-#title("Cumulative records", adj=0, cex.main=1)
 ```
-
-
-```{r yeartable, echo=FALSE}
-# Datasets and records added each year:
-#y <- as.data.frame(byyear)
-#y$Records <- format(y$Records, big.mark=" ", scientific=FALSE)
-#y$`Records (cumulative)` <- format(y$`Records (cumulative)`, big.mark=" ", scientific=FALSE)
-
-#knitr::kable(y, "html", align="lrrrr", escape=FALSE) |>
-#	kableExtra::kable_classic(full_width=FALSE) |>
-#	kableExtra::kable_styling(bootstrap_options=c("striped", "hover"))
-```
-
-
-For ease of organization we divide the data into thematic groups. These are not mutually exclusive. For example, the first place to look for crop response to fertilizer data would be in the "agronomy" group. However, the "survey", and "varieties_" groups may also contain fertilizer application data. Likewise, the "varieties_" groups have data for comparing crop varieties, but variety names are also reported in the "agronomy" group. This means that you may want to consider using data from multiple groups. Note that the "varieties_other" group includes data from multiple crops, perhaps including crops that have their own varieties_* group (e.g. "varieties_wheat").
-
-The table below shows the current groups and the number of original datasets and records in each group. We also show these numbers for the datasets that have a Creative Commons (CC) [license](licenses.html). 
-
-```{r grouptable, echo=FALSE}
-#kableExtra::kbl(x, "html") |> kable_classic(full_width = FALSE) |>
-#   kable_styling(bootstrap_options = c("striped", "hover"))
-
-x$Records <- format(x$Records, big.mark = " ")
-x$`CC-Records` <- format(x$`CC-Records`, big.mark = " ")
-
-knitr::kable(x, "html", escape=FALSE, align = "lrrrr") |>
-  kableExtra::kable_classic(full_width = FALSE) |>
-  kableExtra::kable_styling(bootstrap_options = c("striped", "hover")) 
-```
-</br>
-
-Below, you can download the compiled standardized data that come with a Creative Commons [license](licenses.html). 
-
-You can download data by group, or, if you want all available data, select "everything". If you want data for a single data set, you can find these [here](done.html). You can use *R* package [caramba](https://github.com/carob-data/caramba) to integrate the data download into an *R* workflow -- including the data that do not have a CC license. See [Using the data](using.html) for details on the files, licenses, and how to cite the data.
-
-You can create the full datasets yourself by following these [instructions](../compile.html). 
-
-Please note that we have currently only partially processed much of the survey data, and the original data sources may contain many more variables. The data available here are our first attempt to standardize widely variable data with lots of data quality issues. The data still contain errors from the original data that remain, and likely also errors that we have introduced. 
 
 </br>

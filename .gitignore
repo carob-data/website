@@ -12,4 +12,5 @@ hdl_*
 syncaws.bat
 source/_R/gadm/
 source/_R/*.html
+source/_R/groups_summary.csv
 /xxx

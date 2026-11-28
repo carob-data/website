@@ -3,7 +3,7 @@ Standard
 
 Adhering to a **data standard** greatly improves data quality and makes data far easier to analyze, share, and reuse. A data standard consists of rules describing how data should be organized, including: (1) file format; (2) table structure; (3) accepted variable names; (4) accepted values for categorical variables; (5) plausible value ranges for numerical variables; (6) units of numerical variables; and (7) required data and metadata fields. 
 
-It does not matter much which standard you use, as long as it is reasonable complete such that your data can be interpreted by your future self and others without major effort or guesswork.
+It does not matter much which standard you use, as long as it is documented and available and reasonably complete such that your data can be interpreted by your future self and others without major effort or guesswork. It is also essential that you use tools to check your data for compliance with the standard.
 
 *Carob* uses the `terminag <https://controvoc.github.io/terminag/>`__ controlled vocabulary for variable names, units, and acceptable (ranges of) values. It is defined in plain CSV tables available on the *terminag* `GitHub repository <https://github.com/controvoc/terminag>`__. You can browse the vocabulary online and check datasets for compliance with the *R* package `vocal <https://github.com/controvoc/vocal>`__ or the `terminag online checker <https://controvoc.github.io/terminag/check>`__.
 

@@ -34,7 +34,7 @@ You can **compile** *Carob* data yourself if you have basic familiarity with the
 
 5. Look at the data 
 
-  **Navigate** to the "data/compiled" folder in the repo to find the data files. There should be data and metadata files for each `group <data/index.html>`__.
+  **Navigate** to the "data/compiled" folder in the repo to find the data files. There should be data and metadata files for each `group <data/download.html>`__.
 
 6. Update 
 
