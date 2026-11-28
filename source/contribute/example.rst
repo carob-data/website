@@ -7,8 +7,7 @@ In *Carob*, we standardize datasets that can be automatically downloaded. Each o
 In this tutorial we use this dataset because its processing is not very complex. The full script is `available here  <https://github.com/carob-data/carob/blob/main/scripts/agronomy/doi_10.21421_D2_STACVA.R>`__, please have a look at it now, before we explain it in detail.
 
 
-When you write your own script, you can start from the script `template <https://github.com/carob-data/carob/blob/main/scripts/_template.R>`__
-that is included in the ``scripts`` folder of the Carob repo.
+When you write your own script, start by running ``carobiner::draft(uri, path, group)``, which downloads the dataset and generates a starter script in ``scripts/_draft/<group>/``. You can also consult the script `template <https://github.com/carob-data/carob/blob/main/scripts/_template.R>`__ included in the ``scripts`` folder of the Carob repo.
 
 If these are not your own data, it is of fundamental importance to first familiarize yourself with the goals of the research that created the dataset. Carefully read the "Description" section, and the metadata (Dataverse repositories include a convenient `Metadata
 tab <https://dataverse.icrisat.org/dataset.xhtml?persistentId=doi:10.21421/D2/STACVA#datasetForm:tabView:metadataMapTab>`__). Also check the number of files and file types so that you know what to expect.
@@ -21,7 +20,7 @@ Each script should start with these two (commented with `#`) lines. The first on
    # license: GPL (>=3)
 
 
-You may add other general comments about the dataset that you deem important to note (also see `notes$meta`).
+You may add other general comments about the dataset that you deem important to note (also see ``notes`` in ``carobiner::get_metadata()``).
 
 All actual *R* code is inside a ``carob_script`` function with argument `path`.
 
@@ -60,21 +59,21 @@ Next, include the data description wrapped in quotes so that R ignores it. This 
 
 
 
-After this, the `uri` (uniform resource identifier) is defined. This can be a "doi" (digital object identifier) or "hdl" (handle). It is also possible to use url (uniform resource locater) for datasets that do not have a uri. Use the formal notation of a uri, not an http address. 
+After this, the `uri` (uniform resource identifier) is defined. This can be a "doi" (digital object identifier) or "hdl" (handle). It is also possible to use url (uniform resource locator) for datasets that do not have a uri. Use the formal notation of a uri, not an http address. 
 
 .. code:: r
 
    uri <- "doi:10.21421/D2/STACVA"
 
 
-Assign the dataset to one of the *groups* used by *Carob* to organize the scripts. If you are not sure which group a dataset fits in, just pick one that seems reasonable (see the available `groups <https://carob-data.org/data.html>`__ here). 
+Assign the dataset to one of the *groups* used by *Carob* to organize the scripts. If you are not sure which group a dataset fits in, just pick one that seems reasonable (see the available `groups <../data/index.html>`__ here). 
 
 .. code:: r
 
    group <- "agronomy"
 
 
-Now use the ``carobiner::get_data()`` function. It uses functions in *R* package [yuri](https://github.com/carob-data/yuri) to download the data that the URI points to. The files are written to the data folder in your carob repo (`[repo]/data/raw/<group>/<uri/>`). It returns the file names as object `ff`. 
+Now use the ``carobiner::get_data()`` function. It uses functions in *R* package `yuri <https://github.com/carob-data/yuri>`__ to download the data that the URI points to. The files are written to the data folder in your carob repo (`[repo]/data/raw/<group>/<uri/>`). It returns the file names as object `ff`. 
 
 .. code:: r
 
@@ -95,20 +94,21 @@ The metadata section contains the descriptions of the dataset enriching it with 
 		data_type="experiment",
 		data_organization="ICRISAT",
 		project=NA,
-		treatment_vars = "plant_density;P_fertilizer",
+		treatment_vars = "variety;plant_density;P_fertilizer",
 		response_vars = "yield",
 		notes = NA,
 		design = NA,
-		completion=100
+		carob_completion=100,
+		carob_effort=0
    )
 
-In this particular example, there is no publication linked to the dataset (`publication="NA"`), but it it is important to check if there is one. An associated publication often provides additional data that can be extracted. The metadata variable `completeness=100` indicates that all the relevant variables in the original dataset have been processed.
+In this particular example, there is no publication linked to the dataset (``publication=NA``), but it is important to check if there is one. An associated publication often provides additional data that can be extracted. The metadata variable ``carob_completion=100`` indicates that all the relevant variables in the original dataset have been processed.
 
 
 Data
 ----
 
-Now that we have downloaded the data, and created the metadata, we start with the processing of the actual data. The goal is to create single data.frame where rows are experimental units (or similar in a survey), columns represent variables and cell values are measurements. The data.frame should have standard variable names and values (for character variables) or units (for numeric variables), as prescribed by the `terminag <https://github.com/carob-data/terminag>`__ controlled vocabulary. There are data sets that do easily not fit in a single data.frame, for example because there are multiple observations over time for an experimental unit and we will describe these elsewhere. 
+Now that we have downloaded the data, and created the metadata, we start with the processing of the actual data. The goal is to create a single data.frame where rows are experimental units (or similar in a survey), columns represent variables and cell values are measurements. The data.frame should have standard variable names and values (for character variables) or units (for numeric variables), as prescribed by the `terminag <https://github.com/controvoc/terminag>`__ controlled vocabulary. There are data sets that do not easily fit in a single data.frame, for example because there are multiple observations over time for an experimental unit; see `Multiple tables <./tables.html>`__ for how to handle those. 
 
 We first determine the file(s) we need to read. `carobiner::get_data`, as used above, returned these file names:
 
@@ -144,7 +144,7 @@ We use data.frame `r` to create a new standardized data.frame `d`:
 		location=r$Location,
 		rep=as.integer(r$Replication.number),
 		variety=r$Variety,
-		treatment=paste(r$Variety, r$Fertilizer, r$Spacing, sep="_")
+		treatment=paste(r$Variety, r$Fertilizer, r$Spacing, sep="_"),
 		yield = r$Pod.weight,
 		fwy_residue = r$fodder.weight,
 		seed_weight = r$seed.weight
@@ -153,11 +153,11 @@ We use data.frame `r` to create a new standardized data.frame `d`:
 
 In the data.frame created above, we standardized variable names and, for some variables, their data type to conform to the standard. For example, "rep" (repetition) must be an integer and "planting_date" must be a character variable. planting_date should be a date, but in this case all we get is a year, so we use that because it is better than nothing. 
 
-We also created a new (and not required) variable "treatment" with a character code that combines the variety, fertilizer and plant spacing variables. We did not need to changes the unit of the biomass variables (yield, fwy_residue) because they are already reported in `kg/ha`. See the `crop variables <https://github.com/carob-data/terminag/blob/main/variables/variables_crop.csv>`__ in terminag these and related variables to see what the expected units are. For categorical variables you can look at the `accepted values <https://github.com/carob-data/terminag/tree/main/values>`__. For example, excepted values for the `crop` variable are listed `here  <https://github.com/carob-data/terminag/blob/main/values/values_crop.csv>`__.
+We also created a new (and not required) variable "treatment" with a character code that combines the variety, fertilizer and plant spacing variables. We did not need to change the unit of the biomass variables (yield, fwy_residue) because they are already reported in `kg/ha`. See the `crop variables <https://github.com/controvoc/terminag/blob/main/variables/variables_crop.csv>`__ in terminag for these and related variables to see what the expected units are. For categorical variables you can look at the `accepted values <https://github.com/controvoc/terminag/tree/main/values>`__. For example, accepted values for the `crop` variable are listed `here <https://github.com/controvoc/terminag/blob/main/values/values_crop.csv>`__.
 
 We can add more variables to the standardized dataset as we do below. 
 
-The code below is used to add the phosphorous (P) application rate (an experimental treatment), and the fixed rates of N and K fertilizer. 
+The code below is used to add the phosphorus (P) application rate (an experimental treatment), and the fixed rates of N and K fertilizer. 
 
 .. code:: r
 
@@ -169,21 +169,21 @@ The code below is used to add the phosphorous (P) application rate (an experimen
 	d$fertilizer_type <- "unknown"
 
 
-`r$Spacing` has values 10, 20, and 30. We divide them by 10 to get 1, 2, 3 and associate that with their corresponding plant density values.
+`r$Spacing` has values 10, 20, and 30 cm (10 cm gives the highest density and 30 cm the lowest). We divide them by 10 to get 1, 2, 3 and associate that with their corresponding plant density values.
 
 .. code:: r
 
-	d$plant_density <- 2 * c(44444, 66667, 133333)[r$Spacing/10]
+	d$plant_density <- 2 * c(133333, 66667, 44444)[r$Spacing/10]
 
 
-`trial_id` is an important variable. It distinguished unique (sub-) experiments in space (different locations) and time. In this case we have an experiment in two years in the same location, so we can use `d$planting_date`.
+`trial_id` is an important variable. It distinguishes unique (sub-) experiments in space (different locations) and time. In this case we have an experiment in two years in the same location, so we can use `d$planting_date`.
 
 .. code:: r
 
 	d$trial_id <- d$planting_date
 
 
-We need to specifiy the crop name, and the part of the crop that "yield" refers to. 
+We need to specify the crop name, and the part of the crop that "yield" refers to. 
 
 .. code:: r
 
@@ -191,7 +191,7 @@ We need to specifiy the crop name, and the part of the crop that "yield" refers 
 	d$yield_part <- "pod"
 
 
-To be able to use agricultural research data, accurate georeferencing is essential. Sometimes that information comes with the data. In other cases it needs to be added. In this case, the dataverse page has "Research location : Kano, Nigeria" and the description mentions a location: "Wudil". The approximate coordinates of the location can be looked up in Google Maps. Togher, this information can be captured as follows.
+To be able to use agricultural research data, accurate georeferencing is essential. Sometimes that information comes with the data. In other cases it needs to be added. In this case, the dataverse page has "Research location : Kano, Nigeria" and the description mentions a location: "Wudil". The approximate coordinates of the location can be looked up in Google Maps. Together, this information can be captured as follows.
 
 .. code:: r
 
@@ -216,10 +216,10 @@ The last line of the script should always be `carobiner::write_files`.
 
 .. code:: r
 
-	carobiner::write_files(meta, d, path=path)
+	carobiner::write_files(path, meta, d)
 
 
-This function check for compliance with the standard and if there are no required variables missing. It also writes the standardized version to the  `data/agronomy/clean/doi_10_21421_D2_STACVA` folder in your clone of the *Carob* repo. 
+This function checks for compliance with the standard and if there are no required variables missing. It also writes the standardized version to ``data/clean/agronomy/doi_10.21421_D2_STACVA.csv`` (and its metadata file) in your clone of the *Carob* repo. 
 
 
 

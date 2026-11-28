@@ -28,14 +28,14 @@ To clone the repository, just follow the steps below:
    :alt: clone
 
 
-5. Specifies the URL of the remote repository(your forked copy of Carob) and the communication protocol (use https).
+5. Specify the URL of the remote repository (your forked copy of Carob) and the communication protocol (use https).
 
 .. figure:: ./rstudio/imge8.png
    :alt: https
 
 
-Specifier the name of the folder on your local machine where the repository will be downloaded into. If this option is not specified, Git
-will simply create a new folder named after the remote repository. To get the URL, you will go to your remote repository and follow the step below:
+Specify the name of the folder on your local machine where the repository will be downloaded into. If this option is not specified, Git
+will simply create a new folder named after the remote repository. To get the URL, go to your remote repository and follow the step below:
 
 .. figure:: ./rstudio/image1.png
 
@@ -49,38 +49,38 @@ Now you have your local copy of carob and you can start contributing.
 pull
 ----
 
-Before you do any work, you should check that your *remote repo* (your forked version on github) is not *behind* main repo (`carob-data/carob <https://github.com/carob-data/carob>`__) if so, you should *sychronize* your github hosted clone with the main repo. Now you can "pull" the latest version to your local repo.  
+Before you do any work, you should check that your *remote repo* (your forked version on github) is not *behind* the main repo (`carob-data/carob <https://github.com/carob-data/carob>`__). If so, you should *synchronize* your github hosted clone with the main repo. Now you can "pull" the latest version to your local repo.  
 
 add
 ---
 
-.
+In RStudio, new or modified files are added (staged) by checking the box next to them in the Git pane before committing.
 
 commit
 ------
 
-When you make a commit, you must include a commit message that briefly describes the changes. The simplest way to commits your change is by
-clicking on ``git``, then on the **commit button** at the top (right box) of the RStudio Graphical User Interface (GUI):
+When you make a commit, you must include a commit message that briefly describes the changes. The simplest way to commit your changes is by
+clicking on ``Git``, then on the **Commit** button at the top (right box) of the RStudio Graphical User Interface (GUI):
 
 .. figure:: ./rstudio/image12.png
  
  
-Select ( *ballot box with check* ) the data sets you want to *commit* in the box on the left of the window, then write your commit message in the
-new window and click on the **commit button** (see the image bellow).
+Select (*check the box next to*) the file(s) you want to *commit* in the box on the left of the window, then write your commit message in the
+new window and click on the **Commit** button (see the image below).
 
 .. figure:: ./rstudio/image13.png
  
 push
 ----
 
-Once you have committed your change, you can now `push` the commited changes in your local repo to the remote repo of your fork.
+Once you have committed your change, you can now `push` the committed changes in your local repo to the remote repo of your fork.
 
-By clicking on **push button** (:arrow_u:), you will move your *changes* to your *remote* repository. We recommend using the RStudio GUI for new
-users. Once you will be familiarize with the process, you will then choose the method that suits you best to push your change.
+By clicking on the **Push** button (the green up arrow), you will move your *changes* to your *remote* repository. We recommend using the RStudio GUI for new
+users. Once you are familiar with the process, you can choose the method that suits you best to push your changes.
 
 
-Once the dataset is ready, and your script is working, you now need to ``push`` your contribution into the main Carob repository
-(`carob-data/carob <https://github.com/carob-data/carob>`__). The section below will show you a guideline on how to contribute there.
+Once the dataset is ready and your script is working, you can submit your contribution to the main Carob repository
+(`carob-data/carob <https://github.com/carob-data/carob>`__) by opening a `pull request <./git.html#pull-request>`__.
 
 
 

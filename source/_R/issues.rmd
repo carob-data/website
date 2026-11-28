@@ -20,7 +20,7 @@ x$msg <- paste0(x$check, ": ", x$msg)
 x$check <- NULL
 x <- aggregate(x[, "msg", drop=FALSE], x[, c("contributor", "dataset_id", "group")], \(i) paste0(i, collapse="<br>")) 
 names(x)[4] <- "message"
-link <- paste0("https://carob-data.org/reports/agronomy/", x$dataset_id, ".html")
+link <- paste0("https://carob-data.org/reports/", x$group, "/", x$dataset_id, ".html")
 x$dataset_id <- paste0('<a href="', link, '">', x$dataset_id,'</a>')
 x$dataset_id <- paste0(x$dataset_id, "<br>", x$group, "; ", x$contributor)
 x$group <- x$contributor <- NULL

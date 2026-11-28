@@ -1,11 +1,11 @@
 To-do list
 ==========
 
-These table below lists datasets that do not have a complete script yet. Feel free to help out, but picking one and completing its **draft script**. 
+The table below lists datasets that do not have a complete script yet. Feel free to help out by picking one and completing its **draft script**. 
 
 You can also look for other data sets, for example with the `Gardian <https://gardian.cgiar.org>`_ search engine. Before starting to work on a dataset, make sure that it has not already been `done <../data/done.html>`_. Since there can be a delay in updating what is shown on this website, before you start working on a dataset, you should also check with ``carobiner::on_github`` if it has already been done (and has been added to the github repo).
 
-Each dataset has a draft script that you should start with. The difficulty score is an estimate of the effort needed to finish the draft script, from 1 (easy) to 5 (hard). The estimate is based on the scripts' stated completion, open issues and number of data files.
+Each dataset has a draft script that you should start with. The difficulty score is an estimate of the effort needed to finish the draft script, from 1 (easy) to 5 (hard). The estimate is based on the script's stated completion, open issues and number of data files.
 
 .. raw:: html
 

@@ -9,20 +9,20 @@ clone
 
 Now "clone" (make a copy of) your version of the repo (the fork) to your own computer. You can do that in different ways. With the command line it would be 
 
-.. code
+.. code:: bash
 
      git clone https://github.com/<MyAccount>/carob.git
 	 
-Where you need to replace `<MyAcount>` with your github account name. You only need to do this once. They other commands below are needed every time you make changes. 
+Where you need to replace ``<MyAccount>`` with your github account name. You only need to do this once. The other commands below are needed every time you make changes. 
 
 
 
 pull
 ----
 
-Before you make any changes you want to keep, you should check that your *remote repo* (your forked version on github) is not *behind* main repo (`carob-data/carob <https://github.com/carob-data/carob>`__) if so, you should *sychronize* your github hosted clone with the main repo. Now you can "pull" the latest version to your local repo.  
+Before you make any changes you want to keep, you should check that your *remote repo* (your forked version on github) is not *behind* the main repo (`carob-data/carob <https://github.com/carob-data/carob>`__). If so, you should *synchronize* your github hosted clone with the main repo. Now you can "pull" the latest version to your local repo.  
 
-.. code
+.. code:: bash
 
      git pull
 	 
@@ -35,36 +35,41 @@ status
 
 Once you start working with the files of your fork of the repo, on your local computer, you can check which files exist in the folder but are not part of the repo (if any) and which files have changed with 
 
-.. code
+.. code:: bash
 
      git status 
 	 
-It is important to always run this command before using `git add` or `git commit`.
+It is important to always run this command before using ``git add`` or ``git commit``.
 
 
 add
 ---
 
-If you added a new file that you want to formally add to the your fork of the repo, you need to run 
+If you added a new file that you want to formally add to your fork of the repo, you need to run 
  
-.. code
+.. code:: bash
 
      git add <scripts/agronomy/new_file.R>
 
-where `<scripts/agronomy/new_file.R>` should be the actual filename
+where ``<scripts/agronomy/new_file.R>`` should be the actual filename.
 
 
 commit
 ------
 
-Changes made to a file (including to a new file) need to be "committed" to the repo. You need to provide a short message describing the commit. For example "adding new file", or "fixed georeferencing error"
+Changes made to a file (including to a new file) need to be "committed" to the repo. You need to provide a short message describing the commit. For example "adding new file", or "fixed georeferencing error".
 
-.. code
+.. code:: bash
 
      git commit <scripts/agronomy/new_file.R> -m "a short message"
 
 
-.. code
+push
+----
+
+To upload your committed changes to your fork on github, run:
+
+.. code:: bash
 
      git push
 

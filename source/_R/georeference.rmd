@@ -7,13 +7,13 @@ editor_options:
 
 When coordinates are absent or incorrect for a record, we georeference the location based on the most detailed locality description information available. That is, we use the "site" or "location" variables if these are available and administrative areas if they are not.
 
-Not that location names are often not unique in a country. For example, there are more than 100 places called "San Juan" in Mexico or "Rampur" in India. When georeferencing locations, it is therefore very important to also consider the administrative subdivsion that they are reported to be in. Furthermore, we should consider the context of the other locations in a data set; experimental and survey locations are typically clustered in a single region, or in a few. While it is *possible*, it is *unlikely* to have a cluster of sites in one part of the country, and a single site at the other end of the country. Such outliers need to be inspected and reconsidered.  
+Note that location names are often not unique in a country. For example, there are more than 100 places called "San Juan" in Mexico or "Rampur" in India. When georeferencing locations, it is therefore very important to also consider the administrative subdivision that they are reported to be in. Furthermore, we should consider the context of the other locations in a data set; experimental and survey locations are typically clustered in a single region, or in a few. While it is *possible*, it is *unlikely* to have a cluster of sites in one part of the country, and a single site at the other end of the country. Such outliers need to be inspected and reconsidered.  
 
-For a background on georeferencing approaches in the biological sciences see this [best practises document](https://docs.gbif.org/georeferencing-best-practices/1.0/en/).
+For a background on georeferencing approaches in the biological sciences see this [best practices document](https://docs.gbif.org/georeferencing-best-practices/1.0/en/).
 
 In Carob, we use the ["point-radius" georeferencing method](https://doi.org/10.1080/13658810412331280211). This is especially important when georeferencing administrative areas, as these may be quite large, making us rather uncertain about the accuracy of the coordinates we assign and we want to capture a measure of that uncertainty. Likewise, it is great to know when we have a low uncertainty about the coordinates' accuracy. 
 
-In our slight "high probability" variation of the "point-radius" method, we first determine the geographic center (centroid) of the area described. The centroid is moved to the nearest location on the border of the area (polygon) if it otherwise would be outside of it. We then express our uncertainty as the radius of the smallest circle that is centered on the centroid and includes all places where the observation may have been made (e.g., the entire administrative subdivsion). In most cases, this will also circumscribe areas that do not match the locality description, and that is OK. 
+In our slight "high probability" variation of the "point-radius" method, we first determine the geographic center (centroid) of the area described. The centroid is moved to the nearest location on the border of the area (polygon) if it otherwise would be outside of it. We then express our uncertainty as the radius of the smallest circle that is centered on the centroid and includes all places where the observation may have been made (e.g., the entire administrative subdivision). In most cases, this will also circumscribe areas that do not match the locality description, and that is OK. 
 
 The detailed recommended protocols for georeferencing using the point-radius method are given in the [Georeferencing Quick Reference Guide](https://docs.gbif.org/georeferencing-quick-reference-guide/1.0/en/).
 
@@ -24,7 +24,7 @@ For administrative areas you can use the `carobiner::adm_pointRadius` method ill
 xy <- carobiner::adm_pointRadius("Tanzania", 2)
 head(xy)
 
-## subset to the names of interest. In practise, the names may not perfectly match, 
+## subset to the names of interest. In practice, the names may not perfectly match, 
 ## so this may take some more effort
 s <- xy[xy$adm2 %in% c("Kiteto", "Kongwa"), ]
 s

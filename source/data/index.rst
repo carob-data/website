@@ -9,7 +9,7 @@ Data
 .. raw:: html
 
 	<h3>Download</h3>
-    <embed>
+    <div>
 	<label for="data-select">group:</label>
 	<select name="data-select" id="data-select">
 		<option value=""></option>
@@ -108,7 +108,7 @@ Data
 				document.getElementById("result").innerHTML = "processing";
 				var pid = document.getElementById("progress"); 
 				pid.removeAttribute("hidden");
-				setTimeout(move(0, text), 1000); 
+				setTimeout(function() { move(0, text); }, 1000); 
 			}
 			/*
 			} else {
@@ -117,7 +117,7 @@ Data
 			*/
 		} 	
 	</script>
-    </embed>
+    </div>
 
 
 
@@ -125,4 +125,5 @@ Data
 	:hidden:
 	:maxdepth: 2
 	
+	using
 	done

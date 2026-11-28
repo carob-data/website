@@ -34,11 +34,11 @@ You can **compile** *Carob* data yourself if you have basic familiarity with the
 
 5. Look at the data 
 
-  **Navigate** to the "data/compiled" folder in the repo to find the data files. There should be data and metadata files for each `group <data.html>`__  
+  **Navigate** to the "data/compiled" folder in the repo to find the data files. There should be data and metadata files for each `group <data/index.html>`__.
 
 6. Update 
 
-  Once in a while, to **update** to the latest version, you can do ``git pull`` and then run the commands described under #3 again. It is also good to regularly install the latest version of "carobiner" with::
+  Once in a while, to **update** to the latest version, you can do ``git pull`` and then run the commands described under #4 again. It is also good to regularly install the latest version of "carobiner" with::
 
     remotes::install_github("carob-data/carobiner") 
 

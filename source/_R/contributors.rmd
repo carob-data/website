@@ -98,6 +98,11 @@ get_authors <- function(d) {
 	p$p <- gsub("KAUNDA", "Kaunda", p$p)
 	p$p <- gsub("AHMED, MUKHTAR", "Ahmed, Mukthar", p$p)
 	p$p <- gsub("MADAGA", "Madaga", p$p)
+	p$p <- gsub("KOUAME", "Kouame", p$p)
+	p$p <- gsub("KUBOJA", "Kuboja", p$p)
+	p$p <- gsub("PITTAKI", "Pittaki", p$p)
+	p$p <- gsub("HOUGNI", "Hougni", p$p)
+	p$p <- gsub("RUGANZU", "Ruganzu", p$p)
 	
 	p$p <- gsub("Cyamweshi, A. R.", "Cyamweshi, Athanase R.", p$p)
 	p$p <- gsub("))", ")", p$p)
@@ -147,8 +152,6 @@ get_authors <- function(d) {
 	p$p <- gsub("Joao Vasco", "João Vasco", p$p)
 	p$p <- gsub("Jo˜ao Vasco", "João Vasco", p$p) # odd case but needed
 	p$p <- gsub("Kamara, Alpha Y.", "Kamara, Alpha", p$p)
-	p$p <- gsub("KUBOJA, Nicholaus", "Kuboja, Nicholaus", p$p)
-	p$p <- gsub("PITTAKI, Zampela", "Pittaki, Zampela", p$p)
 
 	p$p[p$p == "Bolo, Peter"] <- "Bolo, Peter Omondi"
 	p$p[p$p == "Cairns, Jill Elizabeth"] <- "Cairns, Jill E."
@@ -184,7 +187,20 @@ get_authors <- function(d) {
 	p$p[p$p == "Singh, Maninder P."] <- "Singh, Maninder Pal"
 	p$p[p$p == "Olsen, Michael"] <- "Olsen, Michael Scott"
 	p$p[p$p == "Tondoh, Jerome"] <- "Tondoh, Ebagnerin J."
+	p$p[p$p == "Vann, Rachel Atwell"] <- "Vann, Rachel A."
+	p$p[p$p == "Wolfgang, Gruneberg"] <- "Gruneberg, Wolfgang"
+	
+	p$p[p$p == "S, Gopalakrishnan"] <- "Gopalakrishnan, S."
+	p$p[p$p == "V, Srinivas"] <- "Srinivas, V."
+	p$p[p$p == "G, Alekhya"] <- "Alekhya, G."
+	p$p[p$p == "B, Prakash"] <- "Prakash, B."
+	p$p[p$p == "H, Kudapa"] <- "Kudapa, H."
+	p$p[p$p == "M, Govindaraj"] <- "Govindaraj, M"
+	p$p[p$p == "K, Anand"] <- "Anand, K"
+	p$p[p$p == "S, Harshad"] <- "Harshad, S"
 
+	p <- p[p$p != "HOPE", ]
+	
 	tab <- as.data.frame(table(p$p))
 	colnames(tab) <- c("name", "datasets")
 	tab$alpha <- toupper(substr(tab$name, 1, 1))

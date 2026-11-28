@@ -23,7 +23,7 @@ suri <- sapply(x$uri, yuri::simpleURI)
 github <- paste0("https://github.com/carob-data/carob/blob/master/scripts/", x$carob_group, "/", suri, ".R")
 script <- paste0('<a href="', github, '">R script</a>')
 
-rep <- paste0("http://carob-data.org/reports/", x$carob_group, "/", x$dataset_id, ".html")
+rep <- paste0("https://carob-data.org/reports/", x$carob_group, "/", x$dataset_id, ".html")
 frep <- basename(list.files(file.path(carob_path, "data", "clean"), pattern="html$", recursive = TRUE))
 i <- x$dataset_id %in% gsub(".html", "", frep)
 #x$links <- paste0(x$carob_group, 

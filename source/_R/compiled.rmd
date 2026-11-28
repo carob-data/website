@@ -196,7 +196,7 @@ abline(v = as.Date(paste0(2022:2028, "-01-01")), h = 1:6, col = "gray", lty = "d
 ```
 
 
-For ease of organization we divide the data into thematic groups. These are not mutually exclusive. For example, the first place to look for crop response to fertilizer data would be in the "agronomy" group. However, the "survey", and "varieties_" groups may also contain fertilizer application data. Likewise, the "varieties_" groups have data for comparing crop varieties, but variety names are also reported in the "agronomy" group. This means that you may want to consider using data from multiple groups. Note that the "varieties_other" groups includes data from multiple crops, perhaps including crops that have their own varieties_* group (e.g. "varieties_wheat").
+For ease of organization we divide the data into thematic groups. These are not mutually exclusive. For example, the first place to look for crop response to fertilizer data would be in the "agronomy" group. However, the "survey", and "varieties_" groups may also contain fertilizer application data. Likewise, the "varieties_" groups have data for comparing crop varieties, but variety names are also reported in the "agronomy" group. This means that you may want to consider using data from multiple groups. Note that the "varieties_other" group includes data from multiple crops, perhaps including crops that have their own varieties_* group (e.g. "varieties_wheat").
 
 The table below shows the current groups and the number of original datasets and records in each group. We also show these numbers for the datasets that have a Creative Commons (CC) [license](licenses.html). 
 
@@ -215,10 +215,10 @@ knitr::kable(x, "html", escape=FALSE, align = "lrrrr") |>
 
 Below, you can download the compiled standardized data that come with a Creative Commons [license](licenses.html). 
 
-You can download data by group, or, if you want all available data, select "everything". If you want data for a single data set, you can find these [here](done.html). You can use *R* package [caramba](https://github.com/carob-data/caramba) to integrate the data download into an *R* workflow -- including the data that do not havea a CC license.
+You can download data by group, or, if you want all available data, select "everything". If you want data for a single data set, you can find these [here](done.html). You can use *R* package [caramba](https://github.com/carob-data/caramba) to integrate the data download into an *R* workflow -- including the data that do not have a CC license. See [Using the data](using.html) for details on the files, licenses, and how to cite the data.
 
 You can create the full datasets yourself by following these [instructions](../compile.html). 
 
-Please note that we have currently only partially processed much of the survey data, and the original data sources may contains many more variables. The data available here are our first attempt to standardize widely variable data with lots of data quality issues. The data still contain errors from the original data that remain, and likely also errors that we have introduced. 
+Please note that we have currently only partially processed much of the survey data, and the original data sources may contain many more variables. The data available here are our first attempt to standardize widely variable data with lots of data quality issues. The data still contain errors from the original data that remain, and likely also errors that we have introduced. 
 
 </br>
