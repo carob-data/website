@@ -14,3 +14,4 @@ Data
 	done
 	using
 	download
+	compile

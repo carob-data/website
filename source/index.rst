@@ -50,7 +50,6 @@ Please use this `contact form <contact.html>`__ for questions and suggestions.
 	introduction
 	data/index.rst
 	contributors
-	compile
 	standard
 	contribute/index.rst
 	contact

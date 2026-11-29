@@ -30,7 +30,7 @@ You can **compile** *Carob* data yourself if you have basic familiarity with the
    
       carobiner::make_carob("path")
 	  
-  where ``"path"`` needs to be replaced with the name of the folder where the carob repo was cloned to. E.g. ``"D:/github/carob"`` (note the forward slashes). Alternatively, on the command line, navigate to the carob repo folder and run ``build_carob.bat`` (or ``./build_carob.sh`` on linux). This will download all individual datasets and standardize them. The process will take some time the first time you run it.
+  where ``"path"`` needs to be replaced with the name of the folder where the carob repo was cloned to. E.g. ``"D:/github/carob"`` (note the forward slashes). Alternatively, on the command line, navigate to the carob repo folder and run ``build_carob.bat`` (or ``./build_carob.sh`` on linux). This will download all individual datasets and standardize them. The process will take a long time the first time the first time you run it. And you may have to run it a few times to for data that was not downloaded in the first attempt. 
 
 5. Look at the data 
 
