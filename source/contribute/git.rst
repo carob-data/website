@@ -37,14 +37,74 @@ Now you can `clone` (make a copy of) your fork to your computer so that you can 
 After you make changes you need to `add` and/or `commit` your work and then `push` these from your computer to your *Carob* fork on github. You can do these things with different tools and we provide instructions for the `command line <./commandline.html>`__ (which we recommend) and `RStudio <./Rstudio.html>`__ (you can also use GitHub Desktop).
 
 
+branches
+--------
+
+**Each pull request (PR) must cover only one dataset (one script at a time).** Pull requests that combine multiple scripts covering multiple datasets are **not allowed** because they are much harder to review and merge cleanly. Exceptions can be made if, for example, a trivial change is needed in multiple files. When in doubt, you can open a github "issue" to discuss this.
+
+If you work directly on your fork's ``main`` branch and open a PR, any new commits you push to ``main`` are automatically added to that same open PR. That means you cannot submit a second script until the first PR is merged.
+
+The clean solution is to **create a separate branch for each script**. Keep your ``main`` branch untouched and synced with ``carob-data/carob``, and branch off ``main`` whenever you start a new dataset. That way you can have several independent PRs open at the same time — one script per branch.
+
+Here is the recommended workflow on the command line (you can also create and switch branches using the branch menu in RStudio or GitHub Desktop):
+
+1. **Start from an up-to-date ``main`` branch.** First sync your fork on GitHub with ``carob-data/carob`` (click **Sync fork** on your fork's GitHub page), then update your local copy:
+
+.. code:: bash
+
+   git checkout main
+   git pull
+
+2. **Create a new branch** named after the dataset or script you are working on:
+
+.. code:: bash
+
+   git checkout -b doi_10.7910_DVN_XXXXXX
+
+3. **Write and test your script**, then stage and commit *only* that script on the new branch:
+
+.. code:: bash
+
+   git status
+   git add scripts/agronomy/doi_10.7910_DVN_XXXXXX.R
+   git commit -m "new agronomy script doi:10.7910/DVN/XXXXXX"
+
+4. **Push the branch** to your fork on GitHub:
+
+.. code:: bash
+
+   git push -u origin doi_10.7910_DVN_XXXXXX
+
+5. **Open a pull request** on GitHub from ``doi_10.7910_DVN_XXXXXX`` to ``carob-data/carob:main`` (see `pull-request`_ below).
+
+6. **Start another script in parallel.** Without waiting for the first PR to be merged, switch back to ``main``, pull any updates, and create a new branch for the next dataset:
+
+.. code:: bash
+
+   git checkout main
+   git pull
+   git checkout -b doi_10.7910_DVN_YYYYYY
+
+If a reviewer requests changes on an open PR, switch back to that PR's branch, commit the fix, and push — only that PR will be updated:
+
+.. code:: bash
+
+   git checkout doi_10.7910_DVN_XXXXXX
+   git add scripts/agronomy/doi_10.7910_DVN_XXXXXX.R
+   git commit -m "fix units in doi:10.7910/DVN/XXXXXX"
+   git push
+
+After a PR has been merged into ``carob-data/carob``, sync your fork's ``main`` branch and you can delete the finished branch locally (``git branch -d doi_10.7910_DVN_XXXXXX``) and on GitHub.
+
+
 pull-request
 ------------
 
-If you have made changes to your fork of the *Carob* repo that you would like to contribute to the project, you can open a "pull request" (often abbreviated to "PR"). Before you do that, make sure that your fork is in sync with `the main repo at carob-data/carob <https://github.com/carob-data/carob>`__. This is important because the main repo will likely also have changed in the meantime. 
+If you have pushed a branch with changes to your fork of the *Carob* repo that you would like to contribute to the project, you can open a "pull request" (often abbreviated to "PR"). Remember that **each PR must contain only one script (one dataset)** — do not bundle multiple scripts for different datasets into a single PR.
 
-It is imperative to assure that any  differences between your fork and the main fork are only the changes (e.g. a new file) that you want to make. To do so, you should  sync regularly to avoid "conflicts" in which you made changes to a file that was also changed by someone else. The chances of conflicts happening are small, and conflicts can be resolved, but it is best to avoid them.
+Before opening a PR, make sure that your branch was created from an up-to-date ``main`` branch synced with `the main repo at carob-data/carob <https://github.com/carob-data/carob>`__. It is imperative to ensure that the only difference between your branch and the main repo is the change (e.g., one new or edited script) that you want to contribute. Syncing regularly avoids "conflicts" in which you changed a file that was also changed by someone else.
 
-Once your repo is synced with the main repo, you can contribute your commit by clicking on the **contribute** button. 
+After you push a branch to your fork, GitHub will normally display a **Compare & pull request** banner at the top of your repository page. You can also select your branch on GitHub and click the **Contribute** button: 
 
 
 .. figure:: ./git/pr_1.png

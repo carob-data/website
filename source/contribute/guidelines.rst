@@ -21,7 +21,7 @@ Before you start
 	
 	<li>If you are using a Large Language Model (LLM/AI), see <a href="./LLMs.html">Using LLMs</a>. Tell the agent to read <a href="https://github.com/carob-data/carob/blob/main/AGENTS.md">AGENTS.md</a> (in the root of the repo). LLMs can be very helpful, but they tend to cuts corners and require strong supervision. You need to critically evaluate their work and push them to do better (or fix things yourself).</li></br> 
 
-	<li><em>Carob</em> scripts are normally contributed and/or improved via a github pull request (PR). Before creating a pull request, make sure that your fork is synced, and that there are no conflicts. We strongly prefer PRs for a single file at a time.</li></br>
+	<li><em>Carob</em> scripts are normally contributed and/or improved via a github pull request (PR). Before creating a pull request, make sure that your fork is synced, and that there are no conflicts. Each PR must cover only one script (one dataset) at a time — PRs with multiple scripts covering multiple datasets are not allowed. Use a separate <a href="./git.html#branches">git branch</a> for each script so you can submit multiple PRs in parallel.</li></br>
 	</ul>
 
 

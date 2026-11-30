@@ -29,6 +29,19 @@ Before you make any changes you want to keep, you should check that your *remote
 If you do not do this, you may create "conflicts" in which you make a change to a file that has already been edited by someone else. Conflicts can be resolved but it is best to avoid them.	 
 
 
+branch
+------
+
+Create a new branch from ``main`` for each dataset you work on so that every pull request contains only one script (multiple scripts covering multiple datasets in one PR are not allowed) and you can open several PRs in parallel:
+
+.. code:: bash
+
+     git checkout main
+     git pull
+     git checkout -b doi_10.7910_DVN_XXXXXX
+
+When you are ready to work on another dataset, switch back to ``main`` and create a new branch for it. See `Git branches <./git.html#branches>`__ for details.
+
 
 status
 ------ 
@@ -67,9 +80,11 @@ Changes made to a file (including to a new file) need to be "committed" to the r
 push
 ----
 
-To upload your committed changes to your fork on github, run:
+To upload your committed branch to your fork on github, run:
 
 .. code:: bash
 
-     git push
+     git push -u origin doi_10.7910_DVN_XXXXXX
+
+After the first push of a branch, subsequent updates on that same branch only need ``git push``.
 

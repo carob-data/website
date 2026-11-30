@@ -3,7 +3,7 @@ Contribute
 ==========
 
 
-*Carob* is an open-source community project to standardize and compile agricultural research data. You are invited to **contribute** to *Carob* by contributing `R` scripts for datasets of interest, or by improving existing scripts. All scripts are available on `github <https://github.com/carob-data/carob/>`_ (in the ``scripts`` folder).
+*Carob* is an open-source community project to standardize and compile agricultural research data. You are invited to **contribute** to *Carob* by contributing `R` scripts for datasets of interest, or by improving existing scripts. All scripts are available on `github <https://github.com/carob-data/carob/>`_ (in the ``scripts`` folder). See `How Carob works <./how.html>`__ for an overview of the architecture and data pipeline.
 
 To contribute you can follow these steps
 
@@ -12,12 +12,11 @@ To contribute you can follow these steps
 2. In *R*, **install** the "carobiner" package with ``remotes::install_github("carob-data/carobiner")`` (you may need to first run ``install.packages("remotes")``).
 3. **Fork** the *Carob* `repo <https://github.com/carob-data/carob/>`_ to your github account. 
 4. **Clone** the forked repo to your computer.
-5. **Create** a new `R` script with ``carobiner::draft(uri, path, group)``, or make changes to an existing script. See this `example <./example.html>`__ and the `guidelines <./guidelines.html>`_. You can use `AI to help draft a script <./ai.html>`__.
-6. **Check** your work by running ``carobiner::run_carob()`` for the new or changed `R` script.
-7. **Sync** the forked repo with the main repo in ``carob-data/carob`` such that your fork is not behind.
-8. **Add** and/or **commit** these changes to the forked repo on your github account.
-9. **Push** your changes to the forked repo on your github account.
-10. **Create** a pull request to integrate your changes into the main repo. Keep pull requests simple. They should normally consist of only one file at a time. 
+5. **Sync** your fork's ``main`` branch with ``carob-data/carob`` and **create a new branch** for the dataset you are working on (see `Git branches <./git.html#branches>`__).
+6. **Create** a new `R` script with ``carobiner::draft(uri, path, group)``, or make changes to an existing script. See this `example <./example.html>`__ and the `guidelines <./guidelines.html>`_. You can also use `LLMs to help draft a script <./LLMs.html>`__.
+7. **Check** your work by running ``carobiner::run_carob()`` for the new or changed `R` script.
+8. **Add** and **commit** your changes on that branch, then **push** the branch to your forked repo on github.
+9. **Create** a pull request from that branch to integrate your changes into the main repo. **Each pull request must contain only one script (one dataset) at a time** — pull requests with multiple scripts covering multiple datasets are not allowed. Using one branch per script lets you submit multiple pull requests in parallel. 
 
 If you are not familiar with these procedures you can try to follow `these instructions <./git.html>`__. 
 
@@ -31,11 +30,12 @@ You can discover new data sets with the `Gardian <https://gardian.cgiar.org>`_ s
 	:hidden:
 	:maxdepth: 3
 	
+	how
+	tables
 	git
 	example
-	tables
 	guidelines
-	LLMs
 	georeference
+	LLMs
 	todo
 	issues

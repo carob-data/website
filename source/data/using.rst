@@ -5,7 +5,7 @@ There are three ways to get *Carob* standardized data:
 
 1. **Direct download** from the `Download <./download.html>`__ page (as ``.zip`` archives of CSV files, or as ``.xlsx`` workbooks for individual groups). These downloads include datasets with a Creative Commons (CC) or ETALAB `license <./licenses.html>`__.
 2. **In R with the caramba package** (`carob-data/caramba <https://github.com/carob-data/caramba>`__), which downloads CC-licensed data directly and can also download and process non-CC datasets from their original sources on the fly.
-3. **Compile locally** by cloning the *Carob* repository and running ``carobiner::make_carob()`` (see `Compile <../compile.html>`__). This gives you all datasets, including those whose licenses do not allow redistribution.
+3. **Compile locally** by cloning the *Carob* repository and running ``carobiner::make_carob()`` (see `Compile <./compile.html>`__). This gives you all datasets, including those whose licenses do not allow redistribution.
 
 
 Getting data in R with caramba

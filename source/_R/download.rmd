@@ -32,7 +32,7 @@ Below, you can download the compiled standardized data that come with a Creative
 
 You can download data by group, or, if you want all available data, select "everything". If you want data for a single data set, you can find these [here](done.html). You can use *R* package [caramba](https://github.com/carob-data/caramba) to integrate the data download into an *R* workflow -- including the data that do not have a CC license. See [Using the data](using.html) for details on the files, licenses, and how to cite the data.
 
-You can create the full datasets yourself by following these [instructions](../compile.html). 
+You can create the full datasets yourself by following these [instructions](compile.html). 
 
 Please note that we have currently only partially processed much of the survey data, and the original data sources may contain many more variables. The data available here are our first attempt to standardize widely variable data with lots of data quality issues. The data still contain errors from the original data that remain, and likely also errors that we have introduced. 
 
