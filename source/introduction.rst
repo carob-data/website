@@ -12,7 +12,7 @@ There now is a substantial amount of raw primary research data available, especi
 
 Unfortunately, it can be very difficult and time consuming to re-use existing research data. This is because, with a few exceptions, each dataset is organized differently. Datasets have their own set of variable names, accepted values, units, and file structures. Even two files *within* a dataset may have discrepancies. Moreover, the published data are often incomplete and need to be augmented with information gleaned from publications. Most datasets also have mistakes, especially in the location data and spelling. These mistakes can often be corrected (or removed), but doing that can be very time consuming. 
 
-*Carob* scripts solve this problem and make research data accessible for reuse. 
+*Carob* solve this problem and make research data accessible for reuse. You can `read here about how it works <./contribute/how.html>`__. 
 
 We also hope that by using the `terminag <https://controvoc.github.io/terminag/>`__ controlled vocabulary and units, and the tools to check datasets for being compliant (implemented in *R* package `vocal <https://github.com/controvoc/vocal>`_), researchers will be able to improve the quality of the new datasets that they create. First and foremost, because this would make their own research more efficient and effective. Their work would also have more visibility and impact, as more people would work with the data once they are published. 
 

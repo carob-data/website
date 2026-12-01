@@ -3,7 +3,7 @@ Contribute
 ==========
 
 
-*Carob* is an open-source community project to standardize and compile agricultural research data. You are invited to **contribute** to *Carob* by contributing `R` scripts for datasets of interest, or by improving existing scripts. All scripts are available on `github <https://github.com/carob-data/carob/>`_ (in the ``scripts`` folder). See `How Carob works <./how.html>`__ for an overview of the architecture and data pipeline.
+*Carob* is an open-source community project to standardize and compile agricultural research data. You are invited to **contribute** to *Carob* by checking and completing draft scripts in ``scripts/_todo/`` (see the `to-do list <./todo.html>`__), writing new `R` scripts for datasets of interest, or improving existing scripts. All scripts are available on `github <https://github.com/carob-data/carob/>`_ (in the ``scripts`` folder). See `How Carob works <./how.html>`__ for an overview of the architecture and data pipeline.
 
 To contribute you can follow these steps
 
@@ -13,7 +13,7 @@ To contribute you can follow these steps
 3. **Fork** the *Carob* `repo <https://github.com/carob-data/carob/>`_ to your github account. 
 4. **Clone** the forked repo to your computer.
 5. **Sync** your fork's ``main`` branch with ``carob-data/carob`` and **create a new branch** for the dataset you are working on (see `Git branches <./git.html#branches>`__).
-6. **Create** a new `R` script with ``carobiner::draft(uri, path, group)``, or make changes to an existing script. See this `example <./example.html>`__ and the `guidelines <./guidelines.html>`_. You can also use `LLMs to help draft a script <./LLMs.html>`__.
+6. **Pick a draft or start a new script**: check and complete an existing draft in ``scripts/_todo/`` (see the `to-do list <./todo.html>`__ and `working with drafts in _todo <./git.html#working-with-drafts-in-todo>`__), create a new `R` script with ``carobiner::draft(uri, path, group)``, or improve an existing script. See this `example <./example.html>`__ and the `guidelines <./guidelines.html>`_. You can also use `LLMs to help draft a script <./LLMs.html>`__.
 7. **Check** your work by running ``carobiner::run_carob()`` for the new or changed `R` script.
 8. **Add** and **commit** your changes on that branch, then **push** the branch to your forked repo on github.
 9. **Create** a pull request from that branch to integrate your changes into the main repo. **Each pull request must contain only one script (one dataset) at a time** — pull requests with multiple scripts covering multiple datasets are not allowed. Using one branch per script lets you submit multiple pull requests in parallel. 

@@ -45,6 +45,18 @@ will simply create a new folder named after the remote repository. To get the UR
 Now you have your local copy of carob and you can start contributing.
 
 
+editor settings
+---------------
+
+Many *Carob* scripts (including drafts in ``scripts/_todo/``) are indented with tabs. By default, RStudio converts tabs into spaces when editing or re-indenting code, which produces noisy diffs full of whitespace-only changes. Using spaces in your own code is fine, as long as existing tabs are not converted into spaces (or vice versa).
+
+The repository includes a ``carob.Rproj`` file (with ``UseSpacesForTab: No``) that configures this automatically when you open *Carob* as an RStudio project. If you also edit scripts outside the RStudio project, change the global RStudio setting:
+
+1. Open the top menu bar and click **Tools > Global Options**.
+2. Select **Code** from the left sidebar, then click the **Editing** tab.
+3. Uncheck the box labeled **Insert spaces for tab**.
+4. Click **Apply** and then **OK**.
+
 
 pull
 ----

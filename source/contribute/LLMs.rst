@@ -35,7 +35,7 @@ A practical workflow
 6. **Fill in** ``carob_contributor`` with **your name** (a real person — never the model). The model name belongs in ``carob_LLM``. Then commit and open a **single-file** pull request as usual.
 
 
-What AI gets wrong
+What LLMs gets wrong
 ------------------
 
 These come up often. Watch for them:

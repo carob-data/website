@@ -97,6 +97,48 @@ If a reviewer requests changes on an open PR, switch back to that PR's branch, c
 After a PR has been merged into ``carob-data/carob``, sync your fork's ``main`` branch and you can delete the finished branch locally (``git branch -d doi_10.7910_DVN_XXXXXX``) and on GitHub.
 
 
+working with drafts in _todo
+----------------------------
+
+Many datasets already have a draft script in ``scripts/_todo/<group>/`` (see the `to-do list <./todo.html>`__). Checking, fixing, and completing one of these drafts is a great way to contribute.
+
+When you finish a draft, it must be moved from ``scripts/_todo/<group>/`` to ``scripts/<group>/``. **Do not move and edit the file in the same commit.** If you move a file and make substantial edits before committing, Git may lose track of the rename and show your PR as a deleted file plus an unrelated new file, hiding the diff of your changes and breaking the file's change history.
+
+Instead, always work on a dedicated branch for that script and **keep the edits and the move in two separate commits**. The cleanest approach is to finish and commit your edits inside ``scripts/_todo/`` first, and then move the file with ``git mv`` in a second commit:
+
+1. **Create a branch** from an up-to-date ``main`` branch:
+
+.. code:: bash
+
+   git checkout main
+   git pull
+   git checkout -b doi_10.7910_DVN_XXXXXX
+
+2. **Review, edit, and test** the draft script right inside ``scripts/_todo/<group>/``. When you are satisfied with your changes, stage and commit them:
+
+.. code:: bash
+
+   git add scripts/_todo/agronomy/doi_10.7910_DVN_XXXXXX.R
+   git commit -m "review and complete agronomy draft doi:10.7910/DVN/XXXXXX"
+
+3. **Move the completed script** into ``scripts/<group>/`` with ``git mv`` (do not delete and copy it manually) and commit the move by itself:
+
+.. code:: bash
+
+   git mv scripts/_todo/agronomy/doi_10.7910_DVN_XXXXXX.R scripts/agronomy/doi_10.7910_DVN_XXXXXX.R
+   git commit -m "move agronomy script doi:10.7910/DVN/XXXXXX from _todo"
+
+4. **Push the branch** and open your pull request:
+
+.. code:: bash
+
+   git push -u origin doi_10.7910_DVN_XXXXXX
+
+You can also do the two commits in the reverse order — run ``git mv`` and commit the move first, then make your edits and commit them in a second commit. Either order preserves the full change history and lets reviewers see exactly what changed from the original draft.
+
+**Avoid whitespace-only changes:** Many scripts in ``scripts/_todo/`` use tabs for indentation, whereas RStudio converts tabs into spaces by default, which can make nearly every line appear modified in your diff. Spaces are fine in code you write, as long as existing tabs are not converted to spaces (or vice versa). Open the repository via ``carob.Rproj`` in RStudio, and uncheck **Insert spaces for tab** in RStudio's global options (see `RStudio editor settings <./Rstudio.html#editor-settings>`__ or `R coding style <./guidelines.html#r-coding-style>`__).
+
+
 pull-request
 ------------
 

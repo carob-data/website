@@ -93,7 +93,16 @@ R coding style
 
 	<li>When using <code>ifelse</code> do not use a default last condition for a known case (unless it is obvious). Instead, use <code>NA</code> as the default for all other, unexpected, conditions. Do not indent nested <code>ifelse</code> statements.</li></br>
 
-	<li><strong># comment your code</strong>. Document your assumptions. Document where you got numbers introduced in the script (from a publication, for example). Comments start on the line above the code that is commented on (not on the same line).</li>
+	<li><strong># comment your code</strong>. Document your assumptions. Document where you got numbers introduced in the script (from a publication, for example). Comments start on the line above the code that is commented on (not on the same line).</li></br>
+
+	<li><strong>Preserve existing indentation (tabs vs. spaces).</strong> It is fine to use spaces in code you write, but do not let your editor automatically convert existing tabs into spaces (or vice versa), as this creates many spurious formatting changes in pull-request diffs when editing existing or <code>_todo</code> scripts. The repository includes a <code>carob.Rproj</code> file (with <code>UseSpacesForTab: No</code>) for RStudio — opening the repository as an RStudio project via <code>carob.Rproj</code> applies this setting automatically. If you open scripts in RStudio without the project file, uncheck the global setting before editing:
+		<ol>
+		<li>Open the top menu bar and click <strong>Tools &gt; Global Options</strong>.</li>
+		<li>Select <strong>Code</strong> from the left sidebar, then click the <strong>Editing</strong> tab.</li>
+		<li>Uncheck the box labeled <strong>Insert spaces for tab</strong>.</li>
+		<li>Click <strong>Apply</strong> and then <strong>OK</strong>.</li>
+		</ol>
+	</li>
 
 	</ul>
 

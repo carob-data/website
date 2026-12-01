@@ -38,7 +38,7 @@ How contributions are integrated
 Contributions follow a standard GitHub pull-request workflow:
 
 1. **Fork and clone** the `carob` repository (see `Git <./git.html>`__).
-2. **Create a branch** for a single dataset and draft the script with ``carobiner::draft(uri, path, group)`` (see the `example <./example.html>`__ and `guidelines <./guidelines.html>`__).
+2. **Create a branch** for a single dataset and either check and complete an existing draft in ``scripts/_todo/`` (see the `to-do list <./todo.html>`__ and `working with drafts in _todo <./git.html#working-with-drafts-in-todo>`__) or draft a new script with ``carobiner::draft(uri, path, group)`` (see the `example <./example.html>`__ and `guidelines <./guidelines.html>`__).
 3. **Run and verify** the script locally, resolving errors and documenting any remaining issues in comments at the top of the file.
 4. **Open a pull request** for that single script. A maintainer reviews the code and comments, requests any refinements, and merges the script into ``carob-data/carob``.
 5. Once merged, the dataset is automatically included in the next compiled *Carob* release.
