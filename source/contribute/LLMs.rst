@@ -36,7 +36,7 @@ A practical workflow
 
 
 What LLMs gets wrong
-------------------
+--------------------
 
 These come up often. Watch for them:
 
