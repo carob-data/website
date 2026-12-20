@@ -64,7 +64,7 @@ carob_path = "../../../carob/"
 data_path = file.path(carob_path, "data/compiled")
 
 ff <- list.files(data_path, pattern=".*latest.*.csv$", full=TRUE)
-ff <- ff[!grepl("_all|_terms|_long|_warnings", ff)]
+ff <- ff[!grepl("_all|_terms|_long|_warnings|_wth|_meta_variable", ff)]
 
 ## _metadata comes after _maize
 sff <- gsub("_metadata", "_aaa", ff)
@@ -147,7 +147,7 @@ par(mar=c(4.2, 4.6, 0.3, 1.2), mgp=c(2.6, 0.6, 0), las=1, bty="l")
 plot(byday$date, byday$cum_records / 1e6, type="s", lwd=2, col="darkred",
 	xlab="Time", ylab="Records (millions)", yaxs="i",
 	ylim=c(0, max(byday$cum_records, na.rm=TRUE) / 1e6 * 1.05),
-	xlim=c(as.Date("2022-07-01"), max(byday$date, na.rm=TRUE) + 60))
+	xlim=c(as.Date("2023-01-01"), max(byday$date, na.rm=TRUE) + 60))
 	
 abline(v = as.Date(paste0(2022:2028, "-01-01")), h = 1:6, col = "gray", lty = "dotted")	
 ```

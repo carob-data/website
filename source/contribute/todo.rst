@@ -74,6 +74,10 @@ When you check and finish a draft from ``scripts/_todo/``, follow the two-commit
        var n = parseInt(s, 10);
        return isFinite(n) ? n : "";
      }
+     function isUnderReview(v) {
+       var s = String(v == null ? "" : v).trim().toLowerCase();
+       return s !== "" && s !== "false" && s !== "na" && s !== "0";
+     }
      var status = document.getElementById("todo-status");
      fetch(CSV, { cache: "no-cache" }).then(function (r) {
        if (!r.ok) throw new Error("HTTP " + r.status);
@@ -81,7 +85,9 @@ When you check and finish a draft from ``scripts/_todo/``, follow the two-commit
      }).then(function (text) {
        var parsed = Papa.parse(text.replace(/^\uFEFF/, "").trim(), { header: true, skipEmptyLines: true });
        var rows = (parsed.data || []).filter(function (row) {
-         return row && String(row.title || row.uri || "").trim();
+         if (!row || !String(row.title || row.uri || "").trim()) return false;
+         if (isUnderReview(row.PR != null ? row.PR : row.pr)) return false;
+         return true;
        });
 	   //status.textContent = rows.length.toLocaleString() + " datasets";
 	   status.textContent = "";

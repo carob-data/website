@@ -5,10 +5,11 @@ You can write us with questions and suggestions.
 
 .. raw:: html
 
-   <form id="contact-form" class="contact-form" action="https://formsubmit.co/ajax/40f42981681c59defba81a32879261e4" method="POST">
+   <form id="contact-form" class="contact-form" action="https://formsubmit.co/r.hijmans@gmail.com" method="POST">
      <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
      <input type="hidden" name="_subject" value="Carob website message">
      <input type="hidden" name="_template" value="table">
+     <input type="hidden" name="_next" value="https://carob-data.org/contact.html?sent=1">
      <div class="form-group">
        <label for="contact-name">Name</label>
        <input class="form-control" id="contact-name" name="name" type="text" required autocomplete="name">
@@ -25,41 +26,10 @@ You can write us with questions and suggestions.
      <p id="contact-status" class="mt-3" role="status"></p>
    </form>
    <script>
-     var contactForm = document.getElementById("contact-form");
-     var contactStatus = document.getElementById("contact-status");
-     contactForm.addEventListener("submit", function (event) {
-       event.preventDefault();
-       var replyTo = contactForm.querySelector("[name=_replyto]");
-       if (!replyTo) {
-         replyTo = document.createElement("input");
-         replyTo.type = "hidden";
-         replyTo.name = "_replyto";
-         contactForm.appendChild(replyTo);
+     if (new URLSearchParams(window.location.search).get("sent") === "1") {
+       document.getElementById("contact-status").textContent = "Message sent. Thank you.";
+       if (window.history && window.history.replaceState) {
+         window.history.replaceState(null, "", window.location.pathname);
        }
-       replyTo.value = contactForm.email.value;
-       var button = contactForm.querySelector("button");
-       button.disabled = true;
-       contactStatus.textContent = "Sending…";
-       fetch(contactForm.action, {
-         method: "POST",
-         body: new FormData(contactForm),
-         headers: { "Accept": "application/json" }
-       }).then(function (response) {
-         return response.json().then(function (data) {
-           return { ok: response.ok, data: data };
-         });
-       }).then(function (result) {
-         var succeeded = result.ok && String(result.data.success) !== "false";
-         if (succeeded) {
-           contactForm.reset();
-           contactStatus.textContent = "Message sent. Thank you.";
-         } else {
-           contactStatus.textContent = result.data.message || "The message could not be sent. Please try again.";
-         }
-       }).catch(function () {
-         contactStatus.textContent = "The message could not be sent. Please try again.";
-       }).then(function () {
-         button.disabled = false;
-       });
-     });
+     }
    </script>

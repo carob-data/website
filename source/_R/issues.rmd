@@ -16,6 +16,7 @@ The table below shows the non-compliance messages emitted by *Carob* scripts.
 ```{r issues, echo=FALSE}
 fiss <- file.path(carob_path, "data/messages.csv")
 x <- data.table::fread(fiss, sep=",")
+x <- x[!(x$check %in% c("issue", "note", "missing variables", "NA detected")), ]
 x$msg <- paste0(x$check, ": ", x$msg)
 x$check <- NULL
 x <- aggregate(x[, "msg", drop=FALSE], x[, c("contributor", "dataset_id", "group")], \(i) paste0(i, collapse="<br>")) 

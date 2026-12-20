@@ -8,11 +8,13 @@ editor_options:
 
 ```{r setup, include=FALSE}
 carob_path = "../../../carob/"
+misc_path = file.path(carob_path, "misc")
+source("authors_helper.R")
 
 fdone <- list.files(file.path(carob_path, "data", "compiled"), pattern="latest_metadata.csv$", full=TRUE)
 fdone <- grep("carob_all", fdone, value=TRUE, invert=TRUE)
 x <- do.call(carobiner::bindr, lapply(fdone, read.csv))
-x <- x[-grep("_nodata$", x$dataset_id), ]
+x <- x[!grepl("_nodata$", x$dataset_id), ]
 
 #fdone <- file.path(carob_path, "data", "compiled", "carob_all_metadata.csv")
 #x <- read.csv(fdone)
@@ -38,31 +40,69 @@ x$citation <- apply(cit, 1, \(i) paste0(i[1], '<a href="', i[3], '">', i[4], '</
 x$dataset <- paste0(x$citation, " [", x$carob_group, "] ")
 x$dataset <- ifelse(i, paste0(x$dataset, ' <a href="', rep, '">Report</a>'), x$dataset)
 
-#zipf <- paste0("https://geodata.ucdavis.edu/carob/zip/", x$dataset_id, ".zip")
-#dwnl <- paste0(', <a href="', zipf, '">Data</a>')
-#cci <- grepl("CC", x$license)
-#dwnl[!cci] <- ""
-#x$dataset <- paste0(x$dataset, dwnl)
+# Resolve canonical dataset authors via carob/misc/authors.csv
+idx <- load_author_index(misc_path)
+aut_res <- resolve_people_rows(x, "authors", idx, orcid_var="authors_orcid")
 
-
-z <- x[, c("data_organization", "dataset", "crops", "countries", "project")]
+z <- x[, c("dataset_id", "data_organization", "dataset", "crops", "countries", "project")]
 z$crops[is.na(z$crops)] <- ""
 z$countries[is.na(z$countries)] <- ""
 z$project[is.na(z$project)] <- ""
+z$authors <- I(aut_res$per_row)
+
 js <- jsonlite::toJSON(list(data=z))
-writeLines(js, "../_static/providers.json")
+con <- file("../_static/providers.json", open="wb", encoding="UTF-8")
+writeLines(js, con, useBytes=TRUE)
+close(con)
 
 vocal::set_vocabulary("github:controvoc/terminag")
-v <- vocal::accepted_values("organization")
+v_all <- vocal::accepted_values("organization")
+org_long <- setNames(v_all$longname, v_all$name)
+
+expand_aff <- function(str) {
+	if (!nzchar(trimws(str))) return("")
+	parts <- trimws(strsplit(str, ";", fixed=TRUE)[[1]])
+	parts <- vapply(parts, \(p) if (p %in% names(org_long) && nzchar(org_long[p])) unname(org_long[p]) else p, character(1))
+	paste(unique(parts[nzchar(parts)]), collapse="; ")
+}
+
+# Write public dataset-author list & metadata (name, orcid, affiliation) for done.html dropdown
+used_authors <- sort(unique(aut_res$pairs$canon))
+used_authors <- used_authors[order(norm_ascii(used_authors), used_authors)]
+m_idx <- match(used_authors, idx$aut_tbl$name)
+raw_aff <- ifelse(is.na(m_idx), "", idx$aut_tbl$affiliation[m_idx])
+aut_out <- data.frame(
+	name = used_authors,
+	orcid = ifelse(is.na(m_idx), "", idx$aut_tbl$orcid[m_idx]),
+	affiliation = vapply(raw_aff, expand_aff, character(1)),
+	stringsAsFactors = FALSE
+)
+used_affs <- unique(unlist(strsplit(aut_out$affiliation[nzchar(aut_out$affiliation)], "; ", fixed=TRUE)))
+v_url <- v_all[v_all$longname %in% used_affs & nzchar(trimws(v_all$URL)), , drop=FALSE]
+v_url <- v_url[!duplicated(v_url$longname), , drop=FALSE]
+org_urls <- as.list(sub("^\\.+", "", trimws(v_url$URL)))
+names(org_urls) <- v_url$longname
+ajs <- jsonlite::toJSON(list(
+	name = I(aut_out$name),
+	orcid = I(aut_out$orcid),
+	affiliation = I(aut_out$affiliation),
+	org_urls = org_urls
+), auto_unbox=TRUE)
+acon <- file("../_static/authors.json", open="wb", encoding="UTF-8")
+writeLines(ajs, acon, useBytes=TRUE)
+close(acon)
+
 un <- unique(trimws(unlist(strsplit(unique(x$data_organization), ";"))))
-v <- v[v$name %in% un, ]
+v <- v_all[v_all$name %in% un, ]
 
 
 js <- jsonlite::toJSON(v, dataframe="columns")
-rmd <- readLines("../data/done.rst")
+rmd <- readLines("../data/done.rst", encoding="UTF-8")
 i <- grep("\t\tvar organizations = ", rmd)
 rmd[i] <- paste0("\t\tvar organizations = ", js)
-writeLines(rmd, "../data/done.rst")
+rcon <- file("../data/done.rst", open="wb", encoding="UTF-8")
+writeLines(rmd, rcon, useBytes=TRUE)
+close(rcon)
 
 ```
 
@@ -77,4 +117,3 @@ x <- x[1:5, "dataset", drop=FALSE]
 #x <- x[order(x$dataset), , drop=FALSE]
 DT::datatable(x, list(pageLength=50), escape=F, rownames=FALSE)
 ```
-

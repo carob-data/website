@@ -11,13 +11,15 @@ carob_path = "../../../carob/"
 
 data_path = file.path(carob_path, "data/compiled")
 data_path2 = file.path(carob_path, "data")
+misc_path = file.path(carob_path, "misc")
   
 library(kableExtra)
+source("authors_helper.R")
 ```
 
 ```{r groups, echo=FALSE}
 ff <- list.files(data_path, pattern=".*latest.*.csv$", full=TRUE)
-ff <- ff[!grepl("_all|_terms|_long|_warnings", ff)]
+ff <- ff[!grepl("_all|_terms|_long|_warnings|_wth|_meta_variable", ff)]
 
 f <- grep(ff, pattern="_metadata.csv$", value=TRUE)
 
@@ -26,7 +28,9 @@ groups <- gsub("^carob_", "", groups)
 
 d <- lapply(f, read.csv)
 d <- do.call(carobiner::bindr, d)
-d <- d[-grep("_nodata$", d$dataset_id), ]
+d <- d[!grepl("_nodata$", d$dataset_id), ]
+
+idx <- load_author_index(misc_path)
 
 get_tab <- function(d, var) {
 	n <- d[[var]]
@@ -36,181 +40,47 @@ get_tab <- function(d, var) {
 		data.frame(id=i, p=trimws(unlist(n[[i]])))
 	})
 	p <- do.call(rbind, n)
+	p <- unique(p)
 	tab <- as.data.frame(table(p$p))
 	colnames(tab) <- c("name", "datasets")
 	tab 
 }
 
-#pp <- sapply(1:length(d), \(i) {
-#			d[[i]][["authors"]]
-#			}
-#		) |> unlist()
-
-
-get_authors <- function(d) {
-	n <- d[["authors"]]
-	n <- strsplit(n, ";")
-	n <- lapply(1:length(n), \(i) {
-		if (length(n[[i]])== 0) return(NULL)
-		data.frame(id=i, p=unlist(n[[i]]))
-	})
-	p <- do.call(rbind, n)
-	p$p <- gsub(",", ", ", p$p)
-	p$p <- gsub(",  ", ", ", p$p)
-	p$p[grep("applicable", p$p, TRUE)] <- ""
-	p$p <- gsub("Andrew J. McDonald", "McDonald, Andrew", p$p) 
-	p$p <- gsub("Abubakar H.Inuwa", "Abubakar H. Inuwa", p$p) 
-	p$p[grepl("Wortmann", p$p)] <- "Wortmann, Charles S."
-	p$p <- gsub("Wiredu Alexanda Nimo", "Wiredu, Alexanda Nimo", p$p) 
-	p$p <- gsub("Bolo, Peter$", "Bolo, Peter Omondi", p$p) 
-	p$p <- gsub("Eyzaguire, Raul", "Eyzaguirre, Raul", p$p) 
-	p$p <- gsub("Dicko, M. K.|Dicko, Mohamed", "Dicko, Mohammed K.", p$p) 
-	p$p <- gsub("Joon, Rajeev", "Joon, K. Rajeev", p$p) 
-	p$p <- gsub("Lilongwe University of Agriculture & Natural Resources (LUANAR)", "Lilongwe University of Agriculture & Natural Resources", p$p) 
-	p$p <- gsub("Nabahungu, L$|Nabahungu, Leon N.", "Nabahungu, Léon N.", p$p) 
-	p$p <- gsub("Nkonde, D.$", "Nkonde, Davy", p$p) 
-	p$p <- gsub("Rojas-Cruz, Juan Manuel", "Rojas Cruz, Juan Manuel", p$p) 
-	p$p <- gsub("Saldivia-Tejeda, Abel", "Saldivia Tejeda, Abel", p$p) 
-	
-	nms1 <- c("Sherpa Sonam", "Poonia Shishpal", "Kumar Sunil", "Sharma Sachin", "Ajay Anurag", "Wu William", "Singh Balwinder", "McDonald Andrew", "Hood-Nowotny Rebbeca", "Majaliwa Jackson", "Tumuhairwe John-Baptist", "Quispe Katherine", "Okoth John",  "Kyei-Boahen Stephen")
-	nms2 <- gsub(" ", ", ", nms1)
-	for (i in 1:length(nms1)) p$p <- gsub(nms1[i], nms2[i], p$p)
-
-	i <- grepl(",|CRS|IER|ICRAF|ABC|ICRISAT|SARI|IITA|IRRI|ISRIC|CIMMYT|HOPE|TLC|University|IWIN|ARI|Program|ILRI|Davis", p$p)
-	n <- strsplit(p$p[!i], " \\s*(?=[^ ]+$)", perl=TRUE)
-	p$p[!i] <- sapply(n, \(i) paste0(rev(i), collapse=", "))
-	p$p <- gsub("-, ", "", p$p) # "-, RHoMIS"
-	p$p <- gsub("Anurag, Ajay", "Ajay, Anurag", p$p)
-	p$p <- gsub("Sila, Andrew Musili", "Sila, Andrew", p$p) 
-	p$p <- gsub("Sileshi, Gudeta W$", "Sileshi, Gudeta W.", p$p) 
-	p$p <- gsub("Tor Gunnar", "Tor-Gunnar", p$p) 
-	p$p <- gsub("Winowiecki, Leigh$", "Winowiecki, Leigh Ann", p$p) 
-	p$p <- gsub("Balemi, T$", "Balemi, Tesfaye", p$p)
-	p$p <- gsub("ATEKU", "Ateku", p$p)
-	p$p <- gsub("BAUDRON|BAUDRO", "Baudron", p$p)
-	p$p <- gsub("CHAMBERLIN", "Chamberlin", p$p)
-	p$p <- gsub("GAMEDA", "Gameda", p$p)
-	p$p <- gsub("GEBREKIDAN", "Gebrekidan", p$p)
-	p$p <- gsub("WEULLOW", "Weullow", p$p)
-	p$p <- gsub("SILVA", "Silva", p$p)
-	p$p <- gsub("SIDA", "Sida", p$p)
-	p$p <- gsub("DESALEGN", "Desalegn", p$p)
-	p$p <- gsub("KAUNDA", "Kaunda", p$p)
-	p$p <- gsub("AHMED, MUKHTAR", "Ahmed, Mukthar", p$p)
-	p$p <- gsub("MADAGA", "Madaga", p$p)
-	p$p <- gsub("KOUAME", "Kouame", p$p)
-	p$p <- gsub("KUBOJA", "Kuboja", p$p)
-	p$p <- gsub("PITTAKI", "Pittaki", p$p)
-	p$p <- gsub("HOUGNI", "Hougni", p$p)
-	p$p <- gsub("RUGANZU", "Ruganzu", p$p)
-	
-	p$p <- gsub("Cyamweshi, A. R.", "Cyamweshi, Athanase R.", p$p)
-	p$p <- gsub("))", ")", p$p)
-	p$p[p$p == "World Agroforestry (ICRAF)"] <- "World Agroforestry Center (ICRAF)"
-	p$p <- gsub("Zambian Agriculture Research Institute", "Zambia Agricultural Research Institute", p$p)
-		
-	p <- p[!grepl("ABC|International Center|Alliance of Bioversity|SRFSI-BARI Scientists|CIAT|Institut|ILRI|IFPRI|IRRI|IWMI|CIMMYT|ICRISAT|IITA|ICRAF|ISRIC|LUANAR|TARI|MSU|Ministry|SARI|University|ZARI|CRS|TLC", p$p), ]
-	p$p <- gsub("  ", " ", p$p)
-	p$p <- trimws(p$p)
-	p <- p[p$p !="", ]
-	p$p <- gsub("H, Nadaf", "Nadaf, H.", p$p) 
-	p$p <- gsub("P, Latha", "Latha, P.", p$p) 
-	p$p <- gsub("Rurinda, J$", "Rurinda, Jairos", p$p) 
-	p$p <- gsub("Trust, Grassroots", "Grassroots Trust", p$p) 
-	p$p <- gsub("Bonierbale, Meredith", "Bonierbale, Merideth", p$p)
-	p$p <- gsub("Meredith, Bonierbale", "Bonierbale, Merideth", p$p)
-	p$p <- gsub("M, Blummel", "Blummel, M.", p$p)
-	p$p <- gsub("K.S, Vinutha", "Vinutha, K.S.", p$p)
-	p$p <- gsub("K, Vijay Krishna Kumar", "Vijay Krishna Kumar, K.", p$p)
-	p$p <- gsub("H, Sudini", "Sudini, H.", p$p) 
-	p$p <- gsub("U, Naga Mangala", "Naga Mangala, U.", p$p) 
-	p$p <- gsub("Abhishek, Rathore", "Rathore, Abhishek", p$p) 
-	p$p <- gsub("G.S, Anil Kumar", "Anil Kumar, G.S.", p$p) 
-	p$p <- gsub("P, Srinivasa Rao", "Srinivasa Rao, P.", p$p) 
-	p$p <- gsub("S.Manohar, Surendra", "Surendra, S. Manohar", p$p) 
-	p$p <- gsub("V, Murali T", "Murali, T.V.", p$p) 
-	p$p <- gsub("V, Reddy S", "Reddy, S.V.", p$p) 
-	p$p <- gsub("Tijanni, K.", "Aliyu, Kamaluddin Tijani", p$p) 
-	p$p <- gsub("Gardeazabal, Andrea", "Gardeazábal-Monsalve, Andrea", p$p) 
-	p$p <- gsub("Talabi, A. O.|Talabi, O.A.", "Talabi, A.O.", p$p) 
-	p$p <- gsub("Murrell, Scott", "Murrell, T. Scott", p$p) 
-	p$p <- gsub("Naeve, Seth$", "Naeve, Seth L.", p$p) 
-	p$p <- gsub("Panneerselvam, P$", "Peramaiyan, Panneerselvam", p$p) 
-	p$p <- gsub("Sileshi, G.$", "Sileshi, Gudeta W.", p$p) 
-	p$p <- gsub("Singh K, Deepak", "Singh, Deepak Kumar", p$p) 
-	p$p <- gsub("Pundir, Ajay$", "Pundir, Ajay Kumar", p$p) 
-	p$p <- gsub("Sherpa R. Sonam|Sherpa, Sonam Rinchen", "Sherpa, Sonam R.", p$p) 
-	p$p <- gsub("Sherpa, Sonam$", "Sherpa, Sonam R.", p$p) 
-	p$p <- gsub("Sudini, H$", "Sudini, H.", p$p) 
-	p$p <- gsub("Dobermann, A. R.", "Dobermann, Achim", p$p) 
-	p$p <- gsub("Dorado Betancourt, Hugo A.|Dorado, Hugo Andres", "Dorado Betancourt, Hugo A.", p$p) 
-	p$p <- gsub("Dorado Betancourt, Hugo A.|Dorado, Hugo Andres", "Dorado Betancourt, Hugo A.", p$p) 
-	p$p <- gsub("Shapiro, C. A.|Shapiro, Charles", "Shapiro, Charles A.", p$p)
-	p$p <- gsub("Kaizzi, Kayuki$", "Kaizzi, Kayuki C.", p$p)
-	p$p <- gsub("Valentine KARARI", "Karari, Valentine", p$p)
-	p$p <- gsub("Vagen, Tor-Gunnar", "Vågen, Tor-Gunnar", p$p)
-	p$p <- gsub("Joao Vasco", "João Vasco", p$p)
-	p$p <- gsub("Jo˜ao Vasco", "João Vasco", p$p) # odd case but needed
-	p$p <- gsub("Kamara, Alpha Y.", "Kamara, Alpha", p$p)
-
-	p$p[p$p == "Bolo, Peter"] <- "Bolo, Peter Omondi"
-	p$p[p$p == "Cairns, Jill Elizabeth"] <- "Cairns, Jill E."
-	p$p[p$p == "Perez, Juan"] <- "Perez, Juan Miguel"
-
-	p$p[p$p == "Abilio, Alvaro"] <- "Alvaro, Abilio"
-	p$p[p$p == "Catherine, Acam"] <- "Acam, Catherine"
-	p$p[p$p == "Ibrahim, Ali"] <- "Ali, Ibrahim"
-	p$p[p$p == "Kunihya, Ayuba"] <- "Ayuba, Kunihya"
-	p$p[p$p == "Blessing, Mhlanga"] <- "Mhlanga, Blessing"
-	p$p[p$p == "Christian, Randriamandimbisoa"] <- "Randriamandimbisoa, Christian"
-	p$p[p$p == "Elke, Vandamme"] <- "Vandamme, Elke"
-	p$p[p$p == "Mamadou, Fofana"] <- "Fofana, Mamadou"
-	p$p[p$p == "Wasim, Iftikar"] <- "Iftikar, Wasim"
-	p$p[p$p == "Kalimuthu, Senthilkumar"] <- "Senthilkumar, Kalimuthu"
-	p$p[p$p == "Saito, Kazuki"] <- "Kazuki, Saito"
-	p$p[p$p == "Lameck, Magoye"] <- "Magoye, Lameck"
-	p$p[p$p == "Wivine, Munyahali"] <- "Munyahali, Wivine"
-	p$p[p$p == "Stephen, Musoke"] <- "Musoke, Stephen"
-	p$p[p$p == "Panneerselvam, Peramaiyan"] <- "Peramaiyan, Panneerselvam"
-	p$p[p$p == "Degefie, Degefie Tibebe"] <- "Tibebe, Degefie"
-
-	p$p[p$p == "Aliyu, K.T."] <- "Aliyu, Kamaluddin Tijani"
-	p$p[p$p == "ALIYU, Kamaluddin Tijani"] <- "Aliyu, Kamaluddin Tijani"
-	p$p[p$p == "Aliyu, Kamaluddin, Tijani"] <- "Aliyu, Kamaluddin Tijani"
-	p$p[p$p == "Kamaludeen, Tijjani"] <- "Aliyu, Kamaluddin Tijani"
-	p$p[p$p == "Tijjanni, Kamaluddin"] <- "Aliyu, Kamaluddin Tijani"
-	p$p[p$p == "Tijjani Aliyu, Kamal"] <- "Aliyu, Kamaluddin Tijani"
-
-	p$p[p$p == "Kebede, M"] <- "Kebede, Mesfin"
-	p$p[p$p == "Mesfin, Kebede"] <- "Kebede, Mesfin"
-	p$p[p$p == "Maman, N."] <- "Maman, Nouri"
-	p$p[p$p == "Singh, Maninder P."] <- "Singh, Maninder Pal"
-	p$p[p$p == "Olsen, Michael"] <- "Olsen, Michael Scott"
-	p$p[p$p == "Tondoh, Jerome"] <- "Tondoh, Ebagnerin J."
-	p$p[p$p == "Vann, Rachel Atwell"] <- "Vann, Rachel A."
-	p$p[p$p == "Wolfgang, Gruneberg"] <- "Gruneberg, Wolfgang"
-	
-	p$p[p$p == "S, Gopalakrishnan"] <- "Gopalakrishnan, S."
-	p$p[p$p == "V, Srinivas"] <- "Srinivas, V."
-	p$p[p$p == "G, Alekhya"] <- "Alekhya, G."
-	p$p[p$p == "B, Prakash"] <- "Prakash, B."
-	p$p[p$p == "H, Kudapa"] <- "Kudapa, H."
-	p$p[p$p == "M, Govindaraj"] <- "Govindaraj, M"
-	p$p[p$p == "K, Anand"] <- "Anand, K"
-	p$p[p$p == "S, Harshad"] <- "Harshad, S"
-
-	p <- p[p$p != "HOPE", ]
-	
-	tab <- as.data.frame(table(p$p))
+tabulate_people <- function(res, flip_first_last=FALSE) {
+	tab <- as.data.frame(table(res$pairs$canon), stringsAsFactors=FALSE)
 	colnames(tab) <- c("name", "datasets")
-	tab$alpha <- toupper(substr(tab$name, 1, 1))
-	tab$alpha[tab$alpha=="Ö"] <- "O"
-	tab	
+	if (flip_first_last) {
+		tab$display <- format_first_last(tab$name)
+		tab <- tab[order(norm_ascii(tab$display), tab$display), ]
+	} else {
+		tab$display <- tab$name
+		tab$alpha <- toupper(substr(norm_ascii(tab$display), 1, 1))
+		tab <- tab[order(norm_ascii(tab$display), tab$display), ]
+	}
+	rownames(tab) <- NULL
+	tab
 }
 
+format_person_link <- function(canon, display, count, param) {
+	href <- vapply(canon, \(nm) paste0("data/done.html?", param, "=", utils::URLencode(nm, reserved=TRUE)), character(1))
+	paste0('<a href="', href, '">', display, '</a> (', count, ')')
+}
 
-cartab <- get_tab(d, "carob_contributor")
-autab <- get_authors(d)
+car_res <- resolve_people_rows(d, "carob_contributor", idx)
+aut_res <- resolve_people_rows(d, "authors", idx, orcid_var="authors_orcid")
+
+cartab <- tabulate_people(car_res, flip_first_last=TRUE)
+autab <- tabulate_people(aut_res, flip_first_last=FALSE)
+
+# Write any newly encountered unmatched names to gitignored misc/authors_unmatched.csv
+unmatched_all <- do.call(rbind, Filter(Negate(is.null), list(car_res$unmatched, aut_res$unmatched)))
+um_file <- file.path(misc_path, "authors_unmatched.csv")
+if (!is.null(unmatched_all) && nrow(unmatched_all) > 0) {
+	write.csv(unmatched_all, um_file, row.names=FALSE)
+} else if (file.exists(um_file)) {
+	unlink(um_file)
+}
+
 intab <- get_tab(d, "data_organization")
 
 vocal::set_vocabulary("github:controvoc/terminag", quiet=TRUE)
@@ -226,8 +96,9 @@ intab$name <- paste0('<a href="data/done.html?org=', intab$name, '">', intab$nam
 The *Carob* scripts were contributed by the following `r nrow(cartab)` persons:
 
 ```{r catable, echo=FALSE}
-cartab[,2][cartab[,2] > 500] <- "500+"
-out = paste0(paste0(cartab[,1], " (", cartab[,2], ")"), collapse="; ")
+cnt <- as.character(cartab$datasets)
+cnt[cartab$datasets > 500] <- "500+"
+out = paste0(paste0(cartab$display, " (", cnt, ")"), collapse="; ")
 #kableExtra::kbl(cartab) |> kable_classic(full_width = FALSE) |>
 #   kable_styling(bootstrap_options = c("striped", "hover"))
 ```
@@ -253,7 +124,7 @@ out = paste0(paste0(intab[,1], " (", intab[,2], ")"), collapse="; ")
 out <- NULL
 for (letter in unique(autab$alpha)) {
   tab <- autab[autab$alpha == letter, , drop=FALSE]
-  out <- paste0(out, "\n\n", paste0(tab[,1], " (", tab[,2], ")", collapse="; "), "\n\n")
+  out <- paste0(out, "\n\n", paste0(format_person_link(tab$name, tab$display, tab$datasets, "author"), collapse="; "), "\n\n")
 }
 #DT::datatable(autab, escape=FALSE, rownames=FALSE)
 ```
