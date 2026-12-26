@@ -99,8 +99,21 @@ dd <- lapply(fall, \(fn) {
 	drop_nodata(data.table::fread(fn,
 		select=c("dataset_id", "country", "longitude", "latitude"), showProgress=FALSE))
 })
-nr1 <- sapply(dd, nrow)
-nr2 <- mapply(\(d, ids) sum(d$dataset_id %in% ids), dd, cc_ids)
+
+# For the weather group, count observations from carob_weather_latest_wth.csv
+# (carob_weather_latest.csv holds station metadata only, used above for geo)
+frec <- fall
+iw <- which(group_name(fall) == "weather")
+if (length(iw) == 1L) {
+	fwth <- sub("_latest\\.csv$", "_latest_wth.csv", fall[iw])
+	if (file.exists(fwth)) frec[iw] <- fwth
+}
+drec <- lapply(seq_along(frec), \(i) {
+	if (frec[i] == fall[i]) dd[[i]][, .(dataset_id)]
+	else drop_nodata(data.table::fread(frec[i], select="dataset_id", showProgress=FALSE))
+})
+nr1 <- sapply(drec, nrow)
+nr2 <- mapply(\(d, ids) sum(d$dataset_id %in% ids), drec, cc_ids)
 n_records <- sum(nr1)
 
 x <- data.frame(
@@ -119,7 +132,7 @@ geo <- do.call(rbind, lapply(seq_along(dd), \(i) {
 })) |> unique()
 geo <- na.omit(geo)
 
-nrec <- data.table::rbindlist(lapply(dd, \(x) x[, .(records=.N), by=dataset_id]))
+nrec <- data.table::rbindlist(lapply(drec, \(x) x[, .(records=.N), by=dataset_id]))
 mall <- data.table::rbindlist(meta)
 mall[, carob_date := as.Date(carob_date)]
 gdat <- nrec[mall, on="dataset_id"]
